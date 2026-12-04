@@ -37,6 +37,7 @@ type githubClient struct {
 func newGithubClient(token string) *githubClient {
 	src := oauth2.StaticTokenSource(&oauth2.Token{AccessToken: token})
 	httpClient := oauth2.NewClient(context.Background(), src)
+	httpClient.Transport = githubRateLimitTransport{base: httpClient.Transport}
 	return &githubClient{client: githubv4.NewClient(httpClient)}
 }
 
