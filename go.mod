@@ -1,6 +1,6 @@
 module github.com/goreleaser/sponsors
 
-go 1.26.0
+go 1.27.5
 
 require (
 	github.com/caarlos0/log v0.6.3
@@ -35,6 +35,6 @@ require (
 	github.com/shurcooL/graphql v0.0.0-20240915155400-7ee5256398cf // indirect
 	github.com/spf13/pflag v1.0.9 // indirect
 	github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e // indirect
-	golang.org/x/sys v0.47.0 // indirect
-	golang.org/x/text v0.24.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 )
