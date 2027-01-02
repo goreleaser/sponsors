@@ -82,8 +82,6 @@ homebrew_casks:
       owner: goreleaser
       name: homebrew-tap
       token: "{{ .Env.GH_PAT }}"
-    url:
-      verified: github.com/goreleaser/sponsors/releases/download
 
 npms:
   - name: "@goreleaser/sponsors"
