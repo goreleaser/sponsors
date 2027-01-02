@@ -188,7 +188,8 @@ func generate(configPath, output string) error {
 		}
 		log.Infof("found %d sponsor(s)", len(ghSponsors))
 		if len(ghSponsors) == 0 {
-			return fmt.Errorf("no sponsors from GitHub — API may not be responding correctly or token lacks permissions")
+			log.Warn("no sponsors from GitHub, token may lack permissions")
+			return nil
 		}
 		mu.Lock()
 		all = append(all, ghSponsors...)
@@ -198,6 +199,9 @@ func generate(configPath, output string) error {
 
 	if err := wg.Wait(); err != nil {
 		return err
+	}
+	if len(all) == 0 {
+		return fmt.Errorf("no sponsors found: APIs may not be responding correctly or token lacks permissions")
 	}
 
 	// Apply aliases.
